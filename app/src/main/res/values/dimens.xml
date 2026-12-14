@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 8dp Grid Spacing Scale -->
+    <dimen name="space_xxs">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_base">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+
+    <!-- Corner Radius System -->
+    <dimen name="radius_pill">50dp</dimen>
+    <dimen name="radius_hero">16dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_card">12dp</dimen>
+    <dimen name="radius_thumb">12dp</dimen>
+
+    <!-- Component Dimensions -->
+    <dimen name="header_height">56dp</dimen>
+    <dimen name="header_horizontal_padding">14dp</dimen>
+    <dimen name="icon_btn_size">48dp</dimen>
+    <dimen name="editor_toolbar_btn_size">44dp</dimen>
+    <dimen name="cta_height">54dp</dimen>
+    <dimen name="hero_height">204dp</dimen>
+    <dimen name="quick_action_height">78dp</dimen>
+    <dimen name="tool_tile_width">84dp</dimen>
+    <dimen name="tool_tile_height">76dp</dimen>
+    <dimen name="ai_card_width">168dp</dimen>
+    <dimen name="ai_card_height">118dp</dimen>
+    <dimen name="photo_thumb_size">96dp</dimen>
+    <dimen name="project_card_width">148dp</dimen>
+    <dimen name="project_card_thumb_height">148dp</dimen>
+    <dimen name="template_card_width">124dp</dimen>
+    <dimen name="template_card_height">164dp</dimen>
+    <dimen name="bottom_nav_height">66dp</dimen>
+    <dimen name="create_fab_size">44dp</dimen>
+
+    <!-- Responsive Editor & Dialog Dimensions -->
+    <dimen name="editor_tool_tile_width">72dp</dimen>
+    <dimen name="editor_dock_height">76dp</dimen>
+    <dimen name="editor_panel_max_height">384dp</dimen>
+    <dimen name="editor_section_scroll_height">172dp</dimen>
+    <dimen name="editor_shape_scroll_height">182dp</dimen>
+    <dimen name="editor_effects_body_height">220dp</dimen>
+    <dimen name="editor_bg_scroll_height">124dp</dimen>
+    <dimen name="editor_layers_list_height">176dp</dimen>
+    <dimen name="editor_stickers_grid_height">168dp</dimen>
+    <dimen name="color_picker_square_height">185dp</dimen>
+    <dimen name="export_preview_height">196dp</dimen>
+
+    <!-- Typography Sizes -->
+    <dimen name="text_brand">20sp</dimen>
+    <dimen name="text_hero_title">19sp</dimen>
+    <dimen name="text_hero_subtitle">12sp</dimen>
+    <dimen name="text_section_heading">16sp</dimen>
+    <dimen name="text_cta">15sp</dimen>
+    <dimen name="text_card_title">13sp</dimen>
+    <dimen name="text_tile_label">11sp</dimen>
+    <dimen name="text_caption">11sp</dimen>
+</resources>

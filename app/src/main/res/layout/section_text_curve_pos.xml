@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Curve Pro Section -->
+    <LinearLayout
+        android:id="@+id/subCurveControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="2dp">
+
+            <TextView
+                android:id="@+id/tvCurveProHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:text="@string/curve_pro_title"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCurveModeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:textColor="@color/accent_coral"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnResetCurve"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/curve_reset"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCurvePresets"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="68dp"
+                android:layout_height="wrap_content"
+                android:text="@string/curve_amount"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider
+                android:id="@+id/sliderCurvature"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:value="45.0"
+                android:valueFrom="-100.0"
+                android:valueTo="100.0"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/text_primary"
+                app:thumbRadius="6dp"
+                app:trackColorActive="@color/accent_coral"
+                app:trackColorInactive="@color/border_hairline"
+                app:trackHeight="3dp" />
+            <TextView
+                android:id="@+id/tvCurvatureVal"
+                android:layout_width="38dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:textColor="@color/accent_coral"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutCurveWavesRow"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="68dp"
+                android:layout_height="wrap_content"
+                android:text="@string/curve_waves"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider
+                android:id="@+id/sliderCurveWaves"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:stepSize="1.0"
+                android:value="2.0"
+                android:valueFrom="1.0"
+                android:valueTo="6.0"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/text_primary"
+                app:thumbRadius="6dp"
+                app:trackColorActive="@color/accent_coral"
+                app:trackColorInactive="@color/border_hairline"
+                app:trackHeight="3dp" />
+            <TextView
+                android:id="@+id/tvCurveWavesVal"
+                android:layout_width="38dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:textColor="@color/accent_coral"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:text="@string/curve_stretch_x" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextStretchX" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="50.0" android:valueTo="180.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextStretchXVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:text="@string/curve_stretch_y" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextStretchY" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="50.0" android:valueTo="180.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextStretchYVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Transform Section -->
+    <LinearLayout
+        android:id="@+id/subTransformControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginBottom="2dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/layoutCurveModePills"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/groupPathTextActions"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginBottom="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnApplyWavePath"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/text_path_sample"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnResetTextPath"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/text_path_reset"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_rotation" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextRotation" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="0.0" android:valueFrom="-180.0" android:valueTo="180.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextRotationVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_scale" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextScale" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="40.0" android:valueTo="250.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextScaleVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_scale_x_label" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformScaleX" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="35.0" android:valueTo="220.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTransformScaleXVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_scale_y_label" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformScaleY" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="35.0" android:valueTo="220.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTransformScaleYVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_perspective_x_label" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextTiltX" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="0.0" android:valueFrom="-45.0" android:valueTo="45.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextTiltXVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/text_perspective_y_label" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTextTiltY" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="0.0" android:valueFrom="-45.0" android:valueTo="45.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+            <TextView android:id="@+id/tvTextTiltYVal" android:layout_width="38dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnTextCenterPos"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/text_center_pos"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnTextNudgeLeft"
+                android:layout_width="34dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:text="←"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnTextNudgeUp"
+                android:layout_width="34dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:text="↑"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnTextNudgeDown"
+                android:layout_width="34dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:text="↓"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnTextNudgeRight"
+                android:layout_width="34dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_pill_dark"
+                android:gravity="center"
+                android:text="→"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

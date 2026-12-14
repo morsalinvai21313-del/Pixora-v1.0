@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="8dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/headerTransformPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTransformTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:maxLines="1"
+            android:text="@string/transform_title"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabTransformSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_pill_coral"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="28dp"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/transform_tab_size"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tabTransformAlign"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_dark"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="28dp"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/transform_tab_align"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvTransformEmptyHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:minHeight="84dp"
+        android:padding="12dp"
+        android:text="@string/transform_empty_hint"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toTopOf="@id/footerTransformActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerTransformPanel"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <ScrollView
+        android:id="@+id/transformControlsScroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toTopOf="@id/footerTransformActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerTransformPanel"
+        app:layout_constraintVertical_bias="0.0">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Transform Size / Numeric X-Y-W-H / Scale / Rotate / Flip / Aspect Lock -->
+            <LinearLayout
+                android:id="@+id/sectionTransformControls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="32dp" android:scrollbars="none">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:id="@+id/btnTransformAspectLock" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_coral" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_aspect_lock" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformFlipH" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_flip_h" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformFlipV" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_flip_v" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformRotMinus90" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="-90°" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformRotPlus90" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_rot_90" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformRot180" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_rot_180" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformRotReset" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_reset_rot" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformResetAll" android:layout_width="wrap_content" android:layout_height="26dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/transform_reset_all" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- Numeric Position X / Y (px) -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_pill_dark" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="6dp">
+                        <TextView android:layout_width="18dp" android:layout_height="wrap_content" android:text="@string/transform_x_label" android:textColor="@color/text_secondary" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/btnTransformXDec" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="−" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                        <EditText android:id="@+id/etTransformX" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@null" android:gravity="center" android:imeOptions="actionDone" android:importantForAutofill="no" android:inputType="numberSigned" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformXInc" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="+" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:background="@drawable/bg_pill_dark" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="6dp">
+                        <TextView android:layout_width="18dp" android:layout_height="wrap_content" android:text="@string/transform_y_label" android:textColor="@color/text_secondary" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/btnTransformYDec" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="−" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                        <EditText android:id="@+id/etTransformY" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@null" android:gravity="center" android:imeOptions="actionDone" android:importantForAutofill="no" android:inputType="numberSigned" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformYInc" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="+" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Numeric Size W / H (px) -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_pill_dark" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="6dp">
+                        <TextView android:layout_width="18dp" android:layout_height="wrap_content" android:text="@string/transform_w_label" android:textColor="@color/text_secondary" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/btnTransformWDec" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="−" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                        <EditText android:id="@+id/etTransformW" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@null" android:gravity="center" android:imeOptions="actionDone" android:importantForAutofill="no" android:inputType="number" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformWInc" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="+" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:background="@drawable/bg_pill_dark" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="6dp">
+                        <TextView android:layout_width="18dp" android:layout_height="wrap_content" android:text="@string/transform_h_label" android:textColor="@color/text_secondary" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/btnTransformHDec" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="−" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                        <EditText android:id="@+id/etTransformH" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@null" android:gravity="center" android:imeOptions="actionDone" android:importantForAutofill="no" android:inputType="number" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="11sp" />
+                        <TextView android:id="@+id/btnTransformHInc" android:layout_width="22dp" android:layout_height="24dp" android:gravity="center" android:text="+" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_scale_pct" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformScale" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="20.0" android:valueTo="260.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+                    <TextView android:id="@+id/tvTransformScaleVal" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_width_pct" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformWidth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="30.0" android:valueFrom="6.0" android:valueTo="200.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+                    <TextView android:id="@+id/tvTransformWidthVal" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_height_pct" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformHeight" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="30.0" android:valueFrom="4.0" android:valueTo="200.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+                    <TextView android:id="@+id/tvTransformHeightVal" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_angle" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformAngle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="0.0" android:valueFrom="-180.0" android:valueTo="180.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+                    <TextView android:id="@+id/tvTransformAngleVal" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_opacity_pct" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <com.pixora.studio.utilities.PixoraSlider android:id="@+id/sliderTransformOpacity" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="100.0" android:valueFrom="0.0" android:valueTo="100.0" app:labelBehavior="gone" app:thumbColor="@color/text_primary" app:thumbRadius="6dp" app:trackColorActive="@color/accent_coral" app:trackColorInactive="@color/border_hairline" app:trackHeight="3dp" />
+                    <TextView android:id="@+id/tvTransformOpacityVal" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="@color/accent_coral" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="2dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="56dp" android:layout_height="wrap_content" android:text="@string/transform_nudge" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <TextView android:id="@+id/btnNudgeLeft" android:layout_width="34dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:text="←" android:textColor="@color/text_primary" android:textSize="12sp" />
+                    <TextView android:id="@+id/btnNudgeRight" android:layout_width="34dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:text="→" android:textColor="@color/text_primary" android:textSize="12sp" />
+                    <TextView android:id="@+id/btnNudgeUp" android:layout_width="34dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:text="↑" android:textColor="@color/text_primary" android:textSize="12sp" />
+                    <TextView android:id="@+id/btnNudgeDown" android:layout_width="34dp" android:layout_height="26dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:text="↓" android:textColor="@color/text_primary" android:textSize="12sp" />
+                    <TextView android:id="@+id/btnNudgeStepToggle" android:layout_width="wrap_content" android:layout_height="26dp" android:background="@drawable/bg_pill_dark" android:gravity="center" android:paddingHorizontal="10dp" android:text="1px" android:textColor="@color/accent_coral" android:textSize="11sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Alignment & Smart Snapping -->
+            <include
+                android:id="@+id/panelAlignment"
+                layout="@layout/panel_alignment"
+                android:visibility="gone" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/footerTransformActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTransformCancel"
+            style="@style/Pixora.Button.SecondaryPill"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:minHeight="48dp"
+            android:text="@string/action_cancel" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTransformApply"
+            style="@style/Pixora.Button.PrimaryGradient"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:minHeight="48dp"
+            android:text="@string/action_apply" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
